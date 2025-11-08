@@ -1,0 +1,26 @@
+
+<h2>{{ isEditMode ? 'Editar Usuario' : 'Crear Usuario' }}</h2>
+
+<!-- 
+  Formulario reactivo de Angular
+  [formGroup]: Vincula el formulario con el FormGroup 'userForm' del componente
+  (ngSubmit): Evento que se dispara cuando se envía el formulario, llama al método onSubmit()
+-->
+<form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+  
+  <label>Nombre:</label>
+  <input formControlName="name" />
+  <label>Email:</label>
+  <input formControlName="email" />
+
+  <label>Password:</label>
+  <input formControlName="password" type="password"/>
+  
+  <label>Rol:</label>
+  <select formControlName="role">
+    <option value="admin">Admin</option>
+    <option value="doctor">Doctor</option>
+  </select>
+  <button type="submit">Guardar</button>
+</form>
+
