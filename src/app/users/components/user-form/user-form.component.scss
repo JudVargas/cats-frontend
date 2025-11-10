@@ -1,0 +1,13 @@
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 400px;
+  margin: auto;
+  padding: 24px;
+}
+
+
+.example-container mat-form-field + mat-form-field {
+  margin-left: 8px;
+}

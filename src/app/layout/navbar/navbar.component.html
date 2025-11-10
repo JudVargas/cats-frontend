@@ -1,11 +1,44 @@
-<nav class="navbar">
-  <div class="navbar-left">
-    <a routerLink="/dashboard" class="logo">MiApp</a>
-    <a routerLink="/users" class="logo">Users</a>
-  </div>
 
-  <div class="navbar-right">
-    <span *ngIf="userEmail">👤 {{ userEmail }}</span>
-    <button (click)="logout()">Cerrar sesión</button>
-  </div>
-</nav>
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav #sidenav position="start" mode="side" opened>
+    <mat-toolbar color="primary">Menú</mat-toolbar>
+    <mat-nav-list>
+      <a mat-list-item routerLink="/dashboard">Dashboard</a>
+      <a mat-list-item routerLink="/users">Usuarios</a>
+      <a mat-list-item routerLink="/settings">Configuración</a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar color="primary">
+      <button mat-icon-button (click)="sidenav.toggle()">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span>{{ userEmail }}</span>
+      <span class="spacer"></span>
+      
+      <button
+        mat-icon-button
+        [matMenuTriggerFor]="userMenu"
+        aria-label="Opciones de usuario"
+      >
+        <mat-icon>account_circle</mat-icon>
+      </button>
+
+      <!-- Menú de usuario -->
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item>
+          <mat-icon>person</mat-icon>
+          <span>Perfil</span>
+        </button>
+        <button mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          <span>Cerrar sesión</span>
+        </button>
+      </mat-menu>
+    </mat-toolbar>
+    <div class="main-content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

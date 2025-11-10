@@ -5,6 +5,7 @@ import { SidebarComponent } from './sidebar/sidebar.component';
 import { FooterComponent } from './footer/footer.component';
 import { RouterModule } from '@angular/router';
 import { MainLayoutComponent } from './main-layout/main-layout.component';
+import { MaterialModule } from '../shared/material/material.module';
 
 
 
@@ -16,7 +17,10 @@ import { MainLayoutComponent } from './main-layout/main-layout.component';
     MainLayoutComponent
   ],
   imports: [
-    CommonModule,RouterModule],
+    CommonModule,
+    RouterModule,
+    MaterialModule
+  ],
   exports: [MainLayoutComponent]
 })
 export class LayoutModule { }

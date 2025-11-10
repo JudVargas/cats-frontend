@@ -5,6 +5,7 @@ import { UserFormComponent } from './components/user-form/user-form.component';
 import { UserDetailComponent } from './components/user-detail/user-detail.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { UsersRoutingModule } from './users-routing.module';
+import { MaterialModule } from '../shared/material/material.module';
 
 
 
@@ -17,7 +18,8 @@ import { UsersRoutingModule } from './users-routing.module';
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    UsersRoutingModule
+    UsersRoutingModule,
+    MaterialModule
   ]
 })
 export class UsersModule { }

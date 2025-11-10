@@ -6,21 +6,40 @@
   [formGroup]: Vincula el formulario con el FormGroup 'userForm' del componente
   (ngSubmit): Evento que se dispara cuando se envía el formulario, llama al método onSubmit()
 -->
-<form [formGroup]="userForm" (ngSubmit)="onSubmit()">
-  
-  <label>Nombre:</label>
-  <input formControlName="name" />
-  <label>Email:</label>
-  <input formControlName="email" />
-
-  <label>Password:</label>
-  <input formControlName="password" type="password"/>
-  
-  <label>Rol:</label>
-  <select formControlName="role">
-    <option value="admin">Admin</option>
-    <option value="doctor">Doctor</option>
-  </select>
-  <button type="submit">Guardar</button>
+<form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="form-container">
+  <mat-form-field appearance="outline">  
+    <mat-label>Nombre</mat-label>
+    <input matInput formControlName="name" />
+    <mat-error *ngIf="userForm.get('name')?.hasError('required')">El nombre es obligatorio</mat-error>
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>Email</mat-label>
+    <input matInput formControlName="email" />
+    <mat-error *ngIf="userForm.get('email')?.hasError('required')">El email es obligatorio</mat-error>
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>Password</mat-label>
+    <input matInput [type]="hide() ? 'password' : 'text'" formControlName="password" />
+    <button
+      mat-icon-button
+      matSuffix
+      type="button"
+      (click)="clickEvent($event)"
+      [attr.aria-label]="'Hide password'"
+      [attr.aria-pressed]="hide()"
+    >
+    <mat-icon>{{hide() ? 'visibility_off' : 'visibility'}}</mat-icon>
+    </button>
+    <mat-error *ngIf="userForm.get('password')?.hasError('required')">La contraseña es obligatoria</mat-error>
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>Rol</mat-label>
+    <mat-select formControlName="role">
+      <mat-option value="admin">Admin</mat-option>
+      <mat-option value="doctor">Doctor</mat-option>
+    </mat-select>
+  </mat-form-field>
+    
+  <button mat-raised-button color="primary" type="submit">Guardar</button>
 </form>
 

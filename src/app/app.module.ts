@@ -11,6 +11,9 @@ import { AuthModule } from './auth/auth.module';
 import { LayoutModule } from './layout/layout.module';
 import { UnauthorizedComponent } from './shared/unauthorized/unauthorized.component';
 import { DoctorPanelComponent } from './doctor-panel/doctor-panel.component';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { ToastComponent } from './shared/toast/toast.component';
+import { MaterialModule } from './shared/material/material.module';
 
 
 @NgModule({
@@ -19,6 +22,7 @@ import { DoctorPanelComponent } from './doctor-panel/doctor-panel.component';
     DashboardComponent,
     UnauthorizedComponent,
     DoctorPanelComponent,
+    ToastComponent,
   ],
   imports: [
     BrowserModule,
@@ -27,7 +31,9 @@ import { DoctorPanelComponent } from './doctor-panel/doctor-panel.component';
     HttpClientModule,
     CoreModule,
     AuthModule,
-    LayoutModule
+    LayoutModule,
+    BrowserAnimationsModule,
+    MaterialModule
   ],
   providers: [],
   bootstrap: [AppComponent]

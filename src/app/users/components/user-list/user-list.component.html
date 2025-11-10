@@ -1,9 +1,66 @@
-<h2>Lista de Usuarios</h2>
-<button routerLink="/users/create">Crear nuevo usuario</button>
-<ul>
-  <li *ngFor="let user of users">
-    {{ user.name }} - {{ user.role }} - {{ user.email }}
-    <button (click)="editUser(user.id)">Editar</button>
-    <button (click)="deleteUser(user.id)">Eliminar</button>
-  </li>
-</ul>
+<div class="table-header">
+  <h2>Lista de Usuarios</h2>
+  <button mat-raised-button color="primary" routerLink="/users/create">
+    <mat-icon>person_add</mat-icon>
+    Crear usuario
+  </button>
+</div>
+
+<table mat-table [dataSource]="users" class="mat-elevation-z8">
+
+  <ng-container matColumnDef="position">
+    <th mat-header-cell *matHeaderCellDef>Name</th>
+    <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+  </ng-container>
+
+  <!-- Name Column -->
+  <ng-container matColumnDef="name">
+    <th mat-header-cell *matHeaderCellDef> Name </th>
+    <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+  </ng-container>
+
+  <!-- Weight Column -->
+  <ng-container matColumnDef="email">
+    <th mat-header-cell *matHeaderCellDef> Email </th>
+    <td mat-cell *matCellDef="let element"> {{element.email}} </td>
+  </ng-container>
+
+  
+  <ng-container matColumnDef="role">
+    <th mat-header-cell *matHeaderCellDef> Role </th>
+    <td mat-cell *matCellDef="let element"> {{element.role}} </td>
+  </ng-container>
+
+
+  <ng-container matColumnDef="editar">
+    <th mat-header-cell *matHeaderCellDef> Edit </th>
+    <td mat-cell *matCellDef="let element">
+       <button mat-icon-button color="warn" (click)="editUser(element.id)">
+        <mat-icon>edit</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="eliminar">
+    <th mat-header-cell *matHeaderCellDef> Delete </th>
+    <td mat-cell *matCellDef="let element">
+       <button mat-icon-button color="warn" (click)="deleteUser(element.id)">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+
+</table>
+
+
+<mat-paginator
+  [pageSizeOptions]="[5, 10, 25]"
+  showFirstLastButtons
+>
+</mat-paginator>
+
+

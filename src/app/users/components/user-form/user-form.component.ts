@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { Form, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { UserService } from '../../services/user.service';
 import { ActivatedRoute, Router } from '@angular/router';
+import { ToastService } from 'src/app/shared/toast.service';
 
 /**
  * Componente para crear y editar usuarios
@@ -32,12 +33,13 @@ export class UserFormComponent implements OnInit {
     private fb: FormBuilder,        
     private userServices: UserService,  
     private route: ActivatedRoute,  
-    private router: Router          
+    private router: Router,
+    private toastService: ToastService          
   ) {
     // Configuración inicial del formulario con sus controles y validaciones
     this.userForm = this.fb.group({
       
-      name: ['', Validators.required],
+      name: ['', [Validators.required, Validators.minLength(3)]],
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]],
       role: ['doctor', Validators.required]
@@ -82,18 +84,29 @@ export class UserFormComponent implements OnInit {
       
       // Estamos en modo edición, actualizamos el usuario existente
       this.userServices.update(this.userId, userData).subscribe(() => {
+
+        this.toastService.show('Usuario actualizado con éxito', 'success');
+
         // Después de actualizar, navegamos de vuelta a la lista de usuarios
         this.router.navigate(['/users']);
+        
       });
     } else {
-      console.log("estmos creando");
       // Estamos en modo creación, creamos un nuevo usuario
       this.userServices.create(userData).subscribe(() => {
+
+        this.toastService.show('Usuario creado con éxito', 'success');
+
         // Después de crear, navegamos de vuelta a la lista de usuarios
         this.router.navigate(['/users']);
       });
     }
   }
     
+  hide = signal(true);
+  clickEvent(event: MouseEvent) {
+    this.hide.set(!this.hide());
+    event.stopPropagation();
+  }
 
 }
